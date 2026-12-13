@@ -13,7 +13,7 @@ flowchart TB
     API --> Database[(MariaDB)]
 ```
 
-## Menjalankan di Fedora/Linux
+## Menjalankan di Linux
 
 Persyaratan: JDK 21, MariaDB, OpenSSL, dan Python 3.
 
