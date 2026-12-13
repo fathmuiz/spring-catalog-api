@@ -69,4 +69,3 @@ Token berlaku 24 jam. Logout frontend menghapus token dari browser; token yang s
 
 - [Panduan praktik](./LAB_GUIDE_WEEK12.md)
 - [Jawaban JWT](./submission/week12/jwt.md)
-- [Daftar bukti screenshot](./submission/week12/README.md)
