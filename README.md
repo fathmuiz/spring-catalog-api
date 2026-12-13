@@ -52,6 +52,50 @@ Persyaratan: JDK 21, MariaDB, OpenSSL, dan Python 3.
 
    Buka `http://localhost:5500/login.html` dan masuk dengan akun demo `admin` / `password123`.
 
+## Menjalankan di Windows dengan XAMPP
+
+1. Buka XAMPP Control Panel, lalu klik **Start** pada modul **MySQL**. Banyak versi XAMPP menyertakan MariaDB walaupun modulnya diberi nama MySQL. Anda hanya perlu menjalankan MySQL; Apache tidak diperlukan untuk backend.
+2. Buka **Shell** dari XAMPP Control Panel, lalu masuk ke database:
+
+   ```bash
+   mysql -u root -p
+   ```
+
+   Jika user `root` tidak memakai password, tekan Enter saat diminta. Di prompt database, buat database dan user aplikasi:
+
+   ```sql
+   CREATE DATABASE IF NOT EXISTS catalog_db;
+   CREATE USER 'catalog_user'@'localhost' IDENTIFIED BY 'GANTI_PASSWORD';
+   GRANT ALL PRIVILEGES ON catalog_db.* TO 'catalog_user'@'localhost';
+   FLUSH PRIVILEGES;
+   EXIT;
+   ```
+
+   Gunakan password pilihan Anda dan pakai password yang sama pada langkah berikutnya. Jika XAMPP memakai port selain `3306`, sesuaikan URL database di `src/main/resources/application.properties`.
+3. Buka PowerShell di folder project. Atur environment dan jalankan backend:
+
+   ```powershell
+   $env:DB_USERNAME = "catalog_user"
+   $env:DB_PASSWORD = "GANTI_PASSWORD"
+   $secretBytes = New-Object byte[] 32
+   $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+   $rng.GetBytes($secretBytes)
+   $env:JWT_SECRET = [Convert]::ToBase64String($secretBytes)
+   $rng.Dispose()
+   .\mvnw.cmd spring-boot:run
+   ```
+
+   Biarkan terminal ini berjalan. Jika backend dimulai ulang dari terminal yang sama, cukup jalankan `.\mvnw.cmd spring-boot:run` lagi tanpa membuat `JWT_SECRET` baru.
+4. Buka PowerShell kedua di folder project, jalankan frontend, lalu buka halaman login:
+
+   ```powershell
+   py -m http.server 5500 --directory frontend
+   ```
+
+   Jika perintah `py` tidak tersedia, gunakan `python -m http.server 5500 --directory frontend`.
+
+   Frontend: `http://localhost:5500/login.html`. API untuk Postman tetap memakai `http://localhost:8081`.
+
 ## API
 
 | Method | Endpoint | Akses |
